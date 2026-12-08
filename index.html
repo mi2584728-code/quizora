@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizora — تطبيق اختبارات لطلاب تكنولوجيا المعلومات</title>
+<meta name="description" content="Quizora تطبيق سطح مكتب بلغة Java يقدّم اختبارات تفاعلية لطلاب تكنولوجيا المعلومات، بواجهة عربية كاملة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#050a1a; --navy-800:#0a1230; --navy-700:#111c42;
+    --purple-500:#8b5cf6; --purple-400:#a78bfa; --purple-300:#c4b5fd;
+    --text:#e8ecff; --muted:#a8b2d8; --line:rgba(139,92,246,.28);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Cairo","Segoe UI",Tahoma,sans-serif;
+    color:var(--text);
+    background:var(--navy-900);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .glow{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(139,92,246,.34), transparent 62%),
+      radial-gradient(760px 480px at 12% 8%, rgba(59,90,246,.20), transparent 60%),
+      linear-gradient(180deg,var(--navy-800),var(--navy-900) 60%);
+  }
+  .wrap{width:min(1080px,92vw);margin-inline:auto}
+  section{padding-block:72px}
+
+  /* ---------- hero ---------- */
+  header.hero{padding-block:56px 24px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.82rem;color:var(--purple-300);
+    background:rgba(139,92,246,.10);
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--purple-400);box-shadow:0 0 10px var(--purple-400)}
+  h1{
+    font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;letter-spacing:-.5px;
+    margin-block:18px 10px;
+    background:linear-gradient(100deg,#ffffff 8%,var(--purple-300) 55%,var(--purple-500) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{font-size:clamp(1rem,2.4vw,1.22rem);color:var(--muted);max-width:46ch;margin:0 auto}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 26px;border-radius:14px;font-weight:600;font-size:1rem;
+    text-decoration:none;border:1px solid transparent;transition:.18s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--purple-500),#6d3ff0);
+    color:#fff;box-shadow:0 14px 34px -12px rgba(139,92,246,.85);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(139,92,246,.95)}
+  .btn-ghost{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{background:rgba(139,92,246,.14)}
+  .hint{margin-top:14px;font-size:.86rem;color:var(--muted)}
+
+  /* ---------- features ---------- */
+  .section-title{text-align:center;font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800;margin-bottom:10px}
+  .section-sub{text-align:center;color:var(--muted);margin-bottom:38px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card{
+    border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);
+    padding:24px 22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    transition:.18s ease;
+  }
+  .card:hover{border-color:var(--line);transform:translateY(-3px)}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;
+    background:rgba(139,92,246,.16);border:1px solid var(--line);color:var(--purple-300);
+  }
+  .card h3{font-size:1.06rem;font-weight:600;margin-bottom:6px}
+  .card p{font-size:.92rem;color:var(--muted)}
+
+  /* ---------- screenshots ---------- */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .shot{
+    border:1.5px dashed rgba(139,92,246,.42);border-radius:var(--radius);
+    aspect-ratio:16/10;display:grid;place-items:center;text-align:center;
+    background:
+      linear-gradient(180deg,rgba(139,92,246,.07),rgba(139,92,246,.02));
+    color:var(--muted);font-size:.9rem;padding:12px;
+  }
+  .shot span{display:block;color:var(--purple-300);font-weight:600;margin-bottom:4px}
+
+  /* ---------- download ---------- */
+  .download{
+    border:1px solid var(--line);border-radius:24px;padding:40px 24px;text-align:center;
+    background:
+      radial-gradient(600px 260px at 50% -30%, rgba(139,92,246,.28), transparent 70%),
+      linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  }
+  .download h2{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:800;margin-bottom:8px}
+  .download p{color:var(--muted);max-width:52ch;margin:0 auto 24px}
+  .meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:.85rem;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+
+  footer{border-top:1px solid rgba(255,255,255,.07);padding-block:26px;text-align:center;color:var(--muted);font-size:.84rem}
+
+  @media (max-width:640px){
+    section{padding-block:52px}
+    header.hero{padding-block:40px 12px}
+    .btn{width:100%}
+    .cta{gap:10px}
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>تطبيق سطح مكتب · Java</span>
+    <h1>Quizora</h1>
+    <p class="tagline">تطبيق اختبارات تفاعلي لطلاب تكنولوجيا المعلومات، يعمل على سطح المكتب بواجهة عربية كاملة.</p>
+    <div class="cta">
+      <!-- ضع رابط التحميل هنا: استبدل # برابط ملف jar -->
+      <a id="download" class="btn btn-primary" href="#" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+        تحميل البرنامج
+      </a>
+      <a class="btn btn-ghost" href="#shots">شاهد لقطات الشاشة</a>
+    </div>
+    <p class="hint" id="download-note">رابط التحميل سيُضاف قريباً · يتطلب Java 11 أو أحدث</p>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="section-title">لماذا Quizora</h2>
+    <p class="section-sub">أربع نقاط تختصر الفكرة</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>اختبارات تفاعلية</h3>
+        <p>أسئلة تُعرض واحدة بعد الأخرى مع تقدّم واضح داخل الجلسة.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg></div>
+        <h3>نتيجة فورية</h3>
+        <p>تعرف درجتك في نهاية الاختبار دون انتظار.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg></div>
+        <h3>واجهة عربية كاملة</h3>
+        <p>كل النصوص والأزرار بالعربية ومن اليمين إلى اليسار.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div>
+        <h3>يعمل على سطح المكتب</h3>
+        <p>تطبيق Java يعمل على ويندوز دون اتصال بالإنترنت.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2 class="section-title">لقطات من التطبيق</h2>
+    <p class="section-sub">ستُضاف الصور بعد الانتهاء من النسخة الأولى</p>
+    <div class="shots">
+      <div class="shot"><div><span>لقطة ١</span>الشاشة الرئيسية</div></div>
+      <div class="shot"><div><span>لقطة ٢</span>شاشة الأسئلة</div></div>
+      <div class="shot"><div><span>لقطة ٣</span>شاشة النتيجة</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="download">
+      <h2>جاهز لتجربة Quizora؟</h2>
+      <p>حمّل التطبيق على جهازك، وفك الضغط ثم شغّله مباشرة. لا يحتاج أي تثبيت إضافي سوى Java.</p>
+      <a id="download-2" class="btn btn-primary" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+        تحميل البرنامج
+      </a>
+      <div class="meta">
+        <span>الإصدار <b>1.0</b></span>
+        <span>يعمل على <b>Windows</b></span>
+        <span>يتطلب <b>Java 11+</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Quizora — مشروع طلابي لتكنولوجيا المعلومات</div>
+</footer>
+</body>
+</html>
